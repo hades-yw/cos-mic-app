@@ -1,0 +1,3 @@
+ALTER TABLE "stamp_rally_cards" ADD COLUMN "user_id" text;--> statement-breakpoint
+ALTER TABLE "stamp_rally_cards" ADD CONSTRAINT "stamp_rally_cards_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "stamp_rally_cards_user_event" ON "stamp_rally_cards" USING btree ("event_id","user_id") WHERE "stamp_rally_cards"."order_id" is null;
